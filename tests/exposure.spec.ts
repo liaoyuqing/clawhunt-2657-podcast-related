@@ -1,5 +1,10 @@
-import { describe, expect, it } from "vitest";
-import { PodcastRelatedController, type RelatedTrackedEvent } from "../miniprogram/domain/related-controller";
+import { beforeEach, describe, expect, it } from "vitest";
+import {
+  PodcastRelatedController,
+  exposureDedupSize,
+  resetExposureDedup,
+  type RelatedTrackedEvent,
+} from "../miniprogram/domain/related-controller";
 import type { RelatedItem } from "../miniprogram/domain/related-items";
 import { MOCK_EPISODES } from "../miniprogram/mock/episodes";
 
@@ -25,6 +30,10 @@ function createHarness(items: RelatedItem[], episodeId = "ep-mixed"): Harness {
 }
 
 describe("区块曝光（AC2）", () => {
+  beforeEach(() => {
+    resetExposureDedup();
+  });
+
   it("同一区块多次滚入视口只上报 1 次曝光", () => {
     const harness = createHarness(MOCK_EPISODES["ep-mixed"].related_items);
     expect(harness.controller.snapshot().visible).toBe(true);
@@ -76,5 +85,26 @@ describe("区块曝光（AC2）", () => {
     harness.controller.handleVisible();
     expect(harness.events.filter((event) => event.event === "related_block_exposure")).toHaveLength(1);
   });
-});
 
+  it("组件销毁重建后同一区块不重复上报", () => {
+    const first = createHarness(MOCK_EPISODES["ep-mixed"].related_items);
+    expect(first.controller.handleVisible()).toBe(true);
+
+    // 模拟 detached 后 attached：控制器实例重建，去重表仍在模块级。
+    const rebuilt = createHarness(MOCK_EPISODES["ep-mixed"].related_items);
+    expect(rebuilt.controller.handleVisible()).toBe(false);
+    expect(rebuilt.controller.exposureCount).toBe(0);
+    expect(first.events.filter((event) => event.event === "related_block_exposure")).toHaveLength(1);
+    expect(rebuilt.events).toHaveLength(0);
+  });
+
+  it("同页两个实例展示同一区块只上报一次", () => {
+    const left = createHarness(MOCK_EPISODES["ep-mixed"].related_items);
+    const right = createHarness(MOCK_EPISODES["ep-mixed"].related_items);
+    expect(left.controller.handleVisible()).toBe(true);
+    expect(right.controller.handleVisible()).toBe(false);
+    const exposures = [...left.events, ...right.events].filter((event) => event.event === "related_block_exposure");
+    expect(exposures).toHaveLength(1);
+    expect(exposureDedupSize()).toBe(1);
+  });
+});

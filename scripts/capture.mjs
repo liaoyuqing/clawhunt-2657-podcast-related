@@ -77,7 +77,7 @@ function shotPath(name) {
 async function openPage(episodeId) {
   // 先清空内存埋点日志，再 reLaunch 清空页面栈，保证每个场景从零开始计数。
   const reset = evaluate(
-    "function(){var a=getApp();if(a&&a.globalData&&a.globalData.trackedEvents){a.globalData.trackedEvents.length=0;}return 'cleared';}"
+    "function(){var a=getApp();if(a&&a.globalData){if(a.globalData.trackedEvents){a.globalData.trackedEvents.length=0;}if(a.globalData.resetRelatedExposureDedup){a.globalData.resetRelatedExposureDedup();}}return 'cleared';}"
   );
   record("reset tracking " + JSON.stringify(reset));
   const url = "/" + PAGE + "?id=" + encodeURIComponent(episodeId);

@@ -1,30 +1,32 @@
 # 本文件为真实运行输出，仓库绝对路径已脱敏为 <repo>。
-﻿$ npx vitest run --reporter=verbose
+$ npx vitest run --reporter=verbose
 
  RUN  v3.2.7 <repo>
 
  ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 活动卡点击事件包含 episode_id、item_type、item_id、source 7ms
- ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 课程卡点击事件同样四个字段齐全 0ms
+ ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 课程卡点击事件同样四个字段齐全 1ms
  ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 公开商机卡点击事件同样四个字段齐全 0ms
  ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 按 item_type 跳转到 config/routes.ts 配置的页面 1ms
  ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 三种类型分别映射到三个不同页面 0ms
- ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 目标内容已下线时提示内容已下线且不跳转 2ms
- ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 越界索引被忽略 0ms
+ ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 目标内容已下线时提示内容已下线且不跳转 3ms
+ ✓ tests/click.spec.ts > 点击上报与路由跳转（AC3） > 越界索引被忽略 1ms
  ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 空数组归一化为空列表，表示区块不渲染 3ms
- ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 最多保留 6 条，超出的条目被截断 3ms
+ ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 最多保留 6 条，超出的条目被截断 2ms
  ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 丢弃类型不符、字段缺失与重复的条目 1ms
  ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 活动卡包含标题、日期、线上/线下与报名状态 2ms
  ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 课程卡包含标题与课时数 0ms
- ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 公开商机卡包含标题、行业标签与公开商机标识 0ms
+ ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 公开商机卡包含标题、行业标签与公开商机标识 1ms
  ✓ tests/related-items.spec.ts > related_items 归一化与卡片视图（AC1） > 线上活动显示线上 0ms
  ✓ tests/related-items.spec.ts > mock 数据覆盖三种类型与空数组（交付物） > mock 节目详情覆盖 activity / course / opportunity 0ms
  ✓ tests/related-items.spec.ts > mock 数据覆盖三种类型与空数组（交付物） > 存在 related_items 为空数组的 mock 节目 0ms
  ✓ tests/related-items.spec.ts > mock 数据覆盖三种类型与空数组（交付物） > ep-mixed 的 6 条数据覆盖三种卡片 1ms
- ✓ tests/exposure.spec.ts > 区块曝光（AC2） > 同一区块多次滚入视口只上报 1 次曝光 8ms
+ ✓ tests/exposure.spec.ts > 区块曝光（AC2） > 同一区块多次滚入视口只上报 1 次曝光 5ms
  ✓ tests/exposure.spec.ts > 区块曝光（AC2） > 曝光事件带 episode_id、source 与本次展示的条目集合 2ms
- ✓ tests/exposure.spec.ts > 区块曝光（AC2） > related_items 为空时区块不渲染，也不上报曝光 0ms
+ ✓ tests/exposure.spec.ts > 区块曝光（AC2） > related_items 为空时区块不渲染，也不上报曝光 1ms
  ✓ tests/exposure.spec.ts > 区块曝光（AC2） > 不同区块实例各自上报一次，互不影响 1ms
  ✓ tests/exposure.spec.ts > 区块曝光（AC2） > 点击卡片不会重置曝光计数 1ms
+ ✓ tests/exposure.spec.ts > 区块曝光（AC2） > 组件销毁重建后同一区块不重复上报 1ms
+ ✓ tests/exposure.spec.ts > 区块曝光（AC2） > 同页两个实例展示同一区块只上报一次 1ms
 stdout | tests/mock-api.spec.ts > 收听埋点 mock 通道 > 上报点击事件返回 mock 回执并写入内存日志
 [podcast-related] track {"event":"related_item_click","episode_id":"ep-activity","item_type":"activity","item_id":"act-2001","source":"podcast_episode"}
 
@@ -38,12 +40,13 @@ stdout | tests/mock-api.spec.ts > 收听埋点 mock 通道 > 连续上报时回�
  ✓ tests/mock-api.spec.ts > 节目详情 mock 接口 > 未知节目返回错误 2ms
  ✓ tests/mock-api.spec.ts > 节目详情 mock 接口 > 每次返回独立副本，调用方修改不影响 mock 源数据 0ms
  ✓ tests/mock-api.spec.ts > 节目详情 mock 接口 > 列出全部演示节目，包含三卡与空数组场景 1ms
- ✓ tests/mock-api.spec.ts > 收听埋点 mock 通道 > 上报点击事件返回 mock 回执并写入内存日志 3ms
+ ✓ tests/mock-api.spec.ts > 收听埋点 mock 通道 > 上报点击事件返回 mock 回执并写入内存日志 4ms
  ✓ tests/mock-api.spec.ts > 收听埋点 mock 通道 > 连续上报时回执编号递增 1ms
 
  Test Files  4 passed (4)
-      Tests  28 passed (28)
-   Start at  13:21:32
-   Duration  6.92s (transform 329ms, setup 0ms, collect 1.46s, tests 52ms, environment 1ms, prepare 869ms)
+      Tests  30 passed (30)
+   Start at  13:32:54
+   Duration  6.20s (transform 357ms, setup 0ms, collect 613ms, tests 57ms, environment 1ms, prepare 870ms)
+
 
 [exit code] 0

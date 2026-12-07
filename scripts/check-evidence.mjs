@@ -31,6 +31,7 @@ const sources = [
   "miniprogram/components/podcast-related/index.json",
   "miniprogram/domain/related-items.ts",
   "miniprogram/domain/related-controller.ts",
+  "miniprogram/domain/tracking-port.ts",
   "miniprogram/config/routes.ts",
   "miniprogram/services/episode-api.ts",
   "miniprogram/services/tracking.ts",
@@ -85,7 +86,7 @@ check("capture AC3 点击 PASS", capture.includes("AC3 click-fields PASS"), "AC3
 check("capture 全部通过", capture.includes("RESULT failed=0"), "RESULT failed=0");
 
 const testLog = readText(join("docs", "checks", "test.log"));
-check("test.log 28 通过", testLog.includes("Tests  28 passed"), "Tests  28 passed");
+check("test.log 30 通过", testLog.includes("Tests  30 passed"), "Tests  30 passed");
 check("test.log 4 个文件通过", testLog.includes("Test Files  4 passed"), "Test Files  4 passed");
 const typeLog = readText(join("docs", "checks", "typecheck.log"));
 check("typecheck.log 退出码 0", typeLog.includes("[exit code] 0"), "exit code 0");

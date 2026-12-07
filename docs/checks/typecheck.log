@@ -1,4 +1,4 @@
 # 本文件为真实运行输出，仓库绝对路径已脱敏为 <repo>。
-﻿$ npx tsc --noEmit -p tsconfig.json
+$ npx tsc --noEmit -p tsconfig.json
 [exit code] 0
 no diagnostics

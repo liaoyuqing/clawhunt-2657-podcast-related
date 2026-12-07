@@ -23,13 +23,36 @@ export type RelatedTapResult =
   | { kind: "offline"; message: string }
   | { kind: "ignored" };
 
+/**
+ * 模块级曝光去重表：键为 `${episode_id}:${item_type}:${item_id}`。
+ * 组件销毁重建、同页多实例共享同一张表，保证同一区块只上报一次。
+ */
+const reportedExposureKeys = new Set<string>();
+
+export function exposureDedupKey(payload: {
+  episode_id: string;
+  item_type: string;
+  item_id: string;
+}): string {
+  return payload.episode_id + ":" + payload.item_type + ":" + payload.item_id;
+}
+
+/** 仅供演示 / 取证脚本在切换场景前复位去重表，业务代码不要调用。 */
+export function resetExposureDedup(): void {
+  reportedExposureKeys.clear();
+}
+
+export function exposureDedupSize(): number {
+  return reportedExposureKeys.size;
+}
+
 export class PodcastRelatedController {
   private readonly ports: RelatedNavigationPorts;
   private readonly sink: RelatedEventSink;
   private items: RelatedItem[] = [];
   private cards: RelatedCardView[] = [];
   private episodeId = "";
-  private exposureReported = false;
+  private emittedExposure = false;
 
   constructor(ports: RelatedNavigationPorts, sink: RelatedEventSink) {
     this.ports = ports;
@@ -40,7 +63,7 @@ export class PodcastRelatedController {
     this.episodeId = episodeId;
     this.items = normalizeRelatedItems(rawRelatedItems);
     this.cards = this.items.map(toCardView);
-    this.exposureReported = false;
+    this.emittedExposure = false;
     return this.snapshot();
   }
 
@@ -53,13 +76,17 @@ export class PodcastRelatedController {
   }
 
   get exposureCount(): number {
-    return this.exposureReported ? 1 : 0;
+    return this.emittedExposure ? 1 : 0;
   }
 
   handleVisible(): boolean {
-    if (!this.visible || this.exposureReported) return false;
-    this.exposureReported = true;
-    this.emit({ event: "related_block_exposure", ...buildExposurePayload(this.episodeId, this.items) });
+    if (!this.visible) return false;
+    const payload = buildExposurePayload(this.episodeId, this.items);
+    const key = exposureDedupKey(payload);
+    if (reportedExposureKeys.has(key)) return false;
+    reportedExposureKeys.add(key);
+    this.emittedExposure = true;
+    this.emit({ event: "related_block_exposure", ...payload });
     return true;
   }
 

@@ -8,13 +8,14 @@
 miniprogram/
   components/podcast-related/   组件本体（index.wxml / index.wxss / index.ts / index.json）
   domain/related-items.ts       数据归一化、卡片视图模型、埋点载荷构造
-  domain/related-controller.ts  曝光去重、点击分发、跳转与下线提示
+  domain/related-controller.ts  模块级曝光去重、点击分发、跳转与下线提示
+  domain/tracking-port.ts       埋点上报适配器接口（TrackingProvider）
   config/routes.ts              item_type 到页面路由的映射
   services/episode-api.ts       节目详情接口（仓库内为 mock 实现）
-  services/tracking.ts          收听埋点上报通道（仓库内为 mock 通道）
+  services/tracking.ts          收听埋点上报通道（仓库内为内存 mock，实现 TrackingProvider）
   mock/episodes.ts              演示数据：三类型、空数组、已下线
   pages/                        节目详情页与活动 / 课程 / 商机落地页
-tests/                          单元测试 4 个文件 28 例
+tests/                          单元测试 4 个文件 30 例
 docs/checks/                    截图与实测日志
 scripts/                        截图取证与交付物自检脚本
 ```
@@ -51,9 +52,9 @@ scripts/                        截图取证与交付物自检脚本
 
 ## 曝光与点击
 
-- 曝光：`wx.createIntersectionObserver` 以 0.1 阈值观察区块，控制器只放行首次可见；滚出再滚回不重复上报。载荷为 `{ episode_id, item_type: "related_block", item_id: <episode_id>, source: "podcast_episode", item_ids, item_count }`。
+- 曝光：`wx.createIntersectionObserver` 以 0.1 阈值观察区块，只放行首次可见；滚出再滚回不重复上报。去重表放在模块级 Set，键为 `${episode_id}:${item_type}:${item_id}`，组件销毁重建、同页多实例、页面来回切换都共享同一张表，重建后仍不重复。载荷为 `{ episode_id, item_type: "related_block", item_id: <episode_id>, source: "podcast_episode", item_ids, item_count }`。
 - 点击：先上报 `{ episode_id, item_type, item_id, source: "podcast_episode" }` 四个字段，再按 `item_type` 跳转；已下线项提示「内容已下线」并停留原页。
-- 上报统一走 `services/tracking.ts` 的收听埋点通道（`/api/v1/mini/podcast/listening-events`），仓库内提供 mock 实现，回执与内存日志可直接断言。
+- 上报统一走 `services/tracking.ts` 的收听埋点通道（`/api/v1/mini/podcast/listening-events`），仓库内提供内存 mock，回执与内存日志可直接断言。上报边界由 `domain/tracking-port.ts` 的 `TrackingProvider` 接口定义，接入真实接口只需实现该接口并调用 `configureTracking(provider)`，控制器与组件不需要改动；事件不做本地持久化。
 
 ## 路由映射
 
@@ -78,7 +79,7 @@ npm run capture     # 用微信开发者工具重新采集截图（需工具已�
 实测结果：
 
 - `npm run typecheck` 退出码 0，无诊断信息，见 `docs/checks/typecheck.log`。
-- `npm test`：Test Files 4 passed，Tests 28 passed，见 `docs/checks/test.log`。
+- `npm test`：Test Files 4 passed，Tests 30 passed，见 `docs/checks/test.log`。
 - `npm run capture`：三类卡片、空数组、同屏、已下线提示的页面状态与截图见 `docs/checks/ac-states.log` 与 `docs/checks/capture.log`。
 
 ## 截图
@@ -99,5 +100,6 @@ npm run capture     # 用微信开发者工具重新采集截图（需工具已�
 ## 已知边界
 
 - 节目详情与埋点均为仓库内 mock，接入生产时替换 `services/episode-api.ts` 与 `services/tracking.ts` 的实现即可，组件与控制器不需要改动。
-- 曝光去重以组件实例生命周期为界：页面重新进入会重新计一次，与“首次进入视口上报一次”的口径一致。
+- 曝光去重为模块级（应用运行期内有效），键为 `${episode_id}:${item_type}:${item_id}`；同一 episode 的区块整个应用生命周期只上报一次，进程重启后才会重新计。
+- 埋点上报为内存 mock，是工单未提供后端接口时的交付形态；mock 只把事件留在内存，进程退出即丢失，不做本地持久化。
 - `miniprogram/miniprogram_npm/` 是开发者工具构建 npm 的产物，不纳入版本库。
