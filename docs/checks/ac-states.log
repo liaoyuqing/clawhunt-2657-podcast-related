@@ -1,0 +1,13 @@
+# 本文件为真实运行输出，仓库绝对路径已脱敏为 <repo>。
+# 节目相关推荐区块 · AC 状态实测记录
+
+| AC | 状态项 | 期望值 | 实测值 | 证据文件 |
+| --- | --- | --- | --- | --- |
+| AC1 | 活动卡 | visible=true 且仅渲染 activity 卡 | visible=true; cards=1; types=activity; route=pages/podcast/episode/index | docs/checks/ac1-activity.png |
+| AC1 | 课程卡 | visible=true 且仅渲染 course 卡 | visible=true; cards=1; types=course; route=pages/podcast/episode/index | docs/checks/ac1-course.png |
+| AC1 | 公开商机卡 | visible=true 且仅渲染 opportunity 卡 | visible=true; cards=1; types=opportunity; route=pages/podcast/episode/index | docs/checks/ac1-opportunity.png |
+| AC1 | 空数组 | visible=false 且不出现相关推荐区块 | visible=false; cards=0; types=; route=pages/podcast/episode/index | docs/checks/ac1-empty.png |
+| AC1 | 三种卡片同屏 | visible=true，6 条，三种类型齐全 | visible=true; cards=6; types=activity,course,opportunity,activity,course,opportunity; route=pages/podcast/episode/index | docs/checks/ac1-mixed.png |
+| AC2 | 多次滚入视口 | 滚出视口再滚回 2 轮，曝光仅 1 次 | scrollTop=[[1600,0],[1600,0]]; markVisible=2; exposures=1 | docs/checks/capture.log |
+| AC3 | 活动卡点击事件 | 四字段齐全且跳转 activity 页 | route=pages/activity/detail/index; lastClick={"event":"related_item_click","episode_id":"ep-activity","item_type":"activity","item_id":"act-2001","source":"podcast_episode"} | docs/checks/capture.log |
+| AC3 | 已下线内容点击 | 提示内容已下线且停留原页 | route=pages/podcast/episode/index; lastClick={"event":"related_item_click","episode_id":"ep-offline","item_type":"activity","item_id":"act-2002","source":"podcast_episode"} | docs/checks/ac3-offline-toast.png |

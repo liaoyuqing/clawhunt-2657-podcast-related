@@ -1,0 +1,14 @@
+<view class="page">
+  <view class="episode">
+    <text class="episode__kicker">创始人播客 · 节目详情</text>
+    <text class="episode__scene">mock 场景：{{episodeId}}</text>
+    <text class="episode__title">{{headline}}</text>
+    <text class="episode__summary">{{summary}}</text>
+    <view class="episode__tags">
+      <t-tag size="small" variant="light" theme="success">创业对谈</t-tag>
+      <t-tag size="small" variant="light" theme="default">会员专属</t-tag>
+    </view>
+  </view>
+  <podcast-related id="podcast-related" episode-id="{{episodeId}}" />
+  <view class="page__spacer"></view>
+</view>

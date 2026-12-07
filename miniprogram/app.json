@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/podcast/episode/index",
+    "pages/activity/detail/index",
+    "pages/course/detail/index",
+    "pages/opportunity/detail/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0E3B36",
+    "navigationBarTitleText": "创始人播客",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F4F6F4",
+    "enablePullDownRefresh": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

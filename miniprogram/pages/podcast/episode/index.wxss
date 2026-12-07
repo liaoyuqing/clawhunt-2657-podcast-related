@@ -1,0 +1,47 @@
+.episode {
+  padding: 32rpx 30rpx 30rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(160deg, #0E3B36 0%, #145247 100%);
+  color: #F4F6F4;
+}
+
+.episode__kicker {
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  opacity: 0.72;
+}
+
+.episode__scene {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  opacity: 0.62;
+}
+
+.episode__title {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 40rpx;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.episode__summary {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  line-height: 1.65;
+  opacity: 0.86;
+}
+
+.episode__tags {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+/* 演示页留出可滚动空间，便于核对“滚出视口再滚回”只上报一次曝光。 */
+.page__spacer {
+  height: 200vh;
+}

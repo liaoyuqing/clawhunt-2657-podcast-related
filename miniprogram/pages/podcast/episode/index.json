@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "节目详情",
+  "usingComponents": {
+    "podcast-related": "/components/podcast-related/index",
+    "t-tag": "tdesign-miniprogram/tag/tag"
+  }
+}

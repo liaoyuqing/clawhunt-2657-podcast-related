@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="target">
+    <text class="target__kicker">会员活动</text>
+    <text class="target__title">活动详情</text>
+    <text class="target__body">本页是活动详情的路由落点，由活动模块工单提供完整实现；本单验证 item_type=activity 的跳转与参数透传。</text>
+    <view class="target__meta">
+      <text class="target__label">内容编号</text>
+      <text class="target__value">{{itemId || "未传入"}}</text>
+    </view>
+    <view class="target__meta">
+      <text class="target__label">来源</text>
+      <text class="target__value">{{from || "direct"}}</text>
+    </view>
+  </view>
+</view>

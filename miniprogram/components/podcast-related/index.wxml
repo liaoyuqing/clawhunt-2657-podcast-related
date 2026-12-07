@@ -1,0 +1,42 @@
+<view wx:if="{{visible}}" id="podcast-related" class="related">
+  <view class="related__head">
+    <text class="related__title">相关推荐</text>
+    <text class="related__count">{{cards.length}} 条</text>
+  </view>
+  <view class="related__list">
+    <view
+      wx:for="{{cards}}"
+      wx:key="key"
+      id="related-card-{{item.item_type}}"
+      class="card card--{{item.item_type}}"
+      data-index="{{index}}"
+      bindtap="onCardTap"
+      hover-class="card--pressed"
+    >
+      <view class="card__top">
+        <t-tag size="small" variant="light" theme="{{item.badgeTheme}}">{{item.badgeText}}</t-tag>
+        <text class="card__title">{{item.title}}</text>
+      </view>
+      <view wx:if="{{item.item_type === 'activity'}}" class="card__meta">
+        <text class="card__date">{{item.dateText}}</text>
+        <text class="card__sep">·</text>
+        <text class="card__mode">{{item.modeText}}</text>
+        <text class="card__sep">·</text>
+        <text class="card__signup">{{item.signupText}}</text>
+      </view>
+      <view wx:elif="{{item.item_type === 'course'}}" class="card__meta">
+        <text class="card__lessons">{{item.lessonText}}</text>
+      </view>
+      <view wx:else class="card__tags">
+        <t-tag
+          wx:for="{{item.tags}}"
+          wx:for-item="tag"
+          wx:key="*this"
+          size="small"
+          variant="outline"
+          theme="default"
+        >{{tag}}</t-tag>
+      </view>
+    </view>
+  </view>
+</view>

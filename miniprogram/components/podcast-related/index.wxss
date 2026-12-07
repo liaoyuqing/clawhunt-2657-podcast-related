@@ -1,0 +1,97 @@
+.related {
+  margin-top: 36rpx;
+  padding: 28rpx 26rpx 30rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 10rpx 28rpx rgba(14, 59, 54, 0.08);
+}
+
+.related__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+
+.related__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #0E3B36;
+  letter-spacing: 1rpx;
+}
+
+.related__count {
+  font-size: 24rpx;
+  color: #8A9691;
+}
+
+.related__list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.card {
+  padding: 22rpx 22rpx 20rpx;
+  border-radius: 18rpx;
+  background: #F7F9F7;
+  border-left: 8rpx solid #0E3B36;
+  transition: background 120ms ease;
+}
+
+.card--activity {
+  border-left-color: #0E3B36;
+}
+
+.card--course {
+  border-left-color: #2F7D5B;
+}
+
+.card--opportunity {
+  border-left-color: #B98B2E;
+}
+
+.card--pressed {
+  background: #EEF2EE;
+}
+
+.card__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+}
+
+.card__title {
+  flex: 1;
+  font-size: 28rpx;
+  line-height: 1.45;
+  font-weight: 500;
+  color: #1F2A26;
+}
+
+.card__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12rpx;
+  padding-left: 2rpx;
+  font-size: 24rpx;
+  color: #5C6B64;
+}
+
+.card__sep {
+  margin: 0 8rpx;
+  color: #A9B4AE;
+}
+
+.card__signup {
+  color: #0E3B36;
+  font-weight: 500;
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 14rpx;
+}

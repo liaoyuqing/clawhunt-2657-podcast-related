@@ -1,0 +1,23 @@
+{
+  "name": "clawhunt-2657-podcast-related",
+  "version": "1.0.0",
+  "private": true,
+  "description": "会员空间平台 · 小程序节目相关推荐区块（活动 / 课程 / 公开商机卡片）",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run --reporter=verbose",
+    "capture": "node scripts/capture.mjs",
+    "evidence": "node scripts/check-evidence.mjs",
+    "redact": "node scripts/redact-logs.mjs",
+    "verify": "npm run typecheck && npm run test && npm run evidence"
+  },
+  "dependencies": {
+    "tdesign-miniprogram": "1.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "miniprogram-api-typings": "4.1.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

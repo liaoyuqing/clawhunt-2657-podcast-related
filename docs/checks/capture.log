@@ -1,0 +1,53 @@
+# 本文件为真实运行输出，仓库绝对路径已脱敏为 <repo>。
+project_import ok=true alreadyImported=true
+build_npm ok=true {"cost":3486,"warnings":[]}
+simulator_set_device ok=true {"success":true,"changed":false,"name":"iPhone 14/15 Pro Max","model":"iPhone 14/15 Pro Max","index":3}
+open_project_window ok=true {"ok":true,"tool":"open_project_window","clientName":"dsh-4","result":{"success":true,"type":"reuse","winId":"s3"}}
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-activity {"ok":true,"value":"relaunched"}
+open id=ep-activity actual=ep-activity ok=true
+STATE ac1-activity {"route":"pages/podcast/episode/index","episode":"ep-activity","component":true,"visible":true,"cardCount":1,"types":["activity"],"exposures":1,"visCalls":0,"ctrlExposure":1,"clicks":0,"lastClick":null}
+SHOT_OK   ac1-activity bytes=49088 size=284x616 attempt=1 note=活动卡
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-course {"ok":true,"value":"relaunched"}
+open id=ep-course actual=ep-course ok=true
+STATE ac1-course {"route":"pages/podcast/episode/index","episode":"ep-course","component":true,"visible":true,"cardCount":1,"types":["course"],"exposures":1,"visCalls":0,"ctrlExposure":1,"clicks":0,"lastClick":null}
+SHOT_OK   ac1-course bytes=46972 size=284x616 attempt=1 note=课程卡
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-opportunity {"ok":true,"value":"relaunched"}
+open id=ep-opportunity actual=ep-opportunity ok=true
+STATE ac1-opportunity {"route":"pages/podcast/episode/index","episode":"ep-opportunity","component":true,"visible":true,"cardCount":1,"types":["opportunity"],"exposures":1,"visCalls":0,"ctrlExposure":1,"clicks":0,"lastClick":null}
+SHOT_OK   ac1-opportunity bytes=48231 size=284x616 attempt=1 note=公开商机卡
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-empty {"ok":true,"value":"relaunched"}
+open id=ep-empty actual=ep-empty ok=true
+STATE ac1-empty {"route":"pages/podcast/episode/index","episode":"ep-empty","component":true,"visible":false,"cardCount":0,"types":[],"exposures":0,"visCalls":0,"ctrlExposure":0,"clicks":0,"lastClick":null}
+SHOT_OK   ac1-empty bytes=40620 size=284x616 attempt=1 note=空数组
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-mixed {"ok":true,"value":"relaunched"}
+open id=ep-mixed actual=ep-mixed ok=true
+STATE ac1-mixed {"route":"pages/podcast/episode/index","episode":"ep-mixed","component":true,"visible":true,"cardCount":6,"types":["activity","course","opportunity","activity","course","opportunity"],"exposures":1,"visCalls":0,"ctrlExposure":1,"clicks":0,"lastClick":null}
+SHOT_OK   ac1-mixed bytes=71292 size=284x616 attempt=1 note=三种卡片同屏
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-mixed {"ok":true,"value":"relaunched"}
+open id=ep-mixed actual=ep-mixed ok=true
+SCROLL wrap {"ok":true,"value":"wrapped"}
+SCROLL before {"route":"pages/podcast/episode/index","episode":"ep-mixed","component":true,"visible":true,"cardCount":6,"types":["activity","course","opportunity","activity","course","opportunity"],"exposures":1,"visCalls":0,"ctrlExposure":1,"clicks":0,"lastClick":null}
+SCROLL round1 down=1600 up=0 state={"route":"pages/podcast/episode/index","episode":"ep-mixed","component":true,"visible":true,"cardCount":6,"types":["activity","course","opportunity","activity","course","opportunity"],"exposures":1,"visCalls":1,"ctrlExposure":1,"clicks":0,"lastClick":null}
+SCROLL round2 down=1600 up=0 state={"route":"pages/podcast/episode/index","episode":"ep-mixed","component":true,"visible":true,"cardCount":6,"types":["activity","course","opportunity","activity","course","opportunity"],"exposures":1,"visCalls":2,"ctrlExposure":1,"clicks":0,"lastClick":null}
+SCROLL scrolled=true markVisibleCalls=2 controllerExposure=1
+AC2 exposure-once PASS exposures=1 markVisible=2
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-activity {"ok":true,"value":"relaunched"}
+open id=ep-activity actual=ep-activity ok=true
+TAP_MODE component-method-injection
+tap activity {"ok":true,"value":"called"}
+STATE after-tap {"route":"pages/activity/detail/index","component":false,"visible":false,"cardCount":0,"types":[],"exposures":1,"visCalls":0,"ctrlExposure":-1,"clicks":1,"lastClick":{"event":"related_item_click","episode_id":"ep-activity","item_type":"activity","item_id":"act-2001","source":"podcast_episode"}}
+AC3 click-fields PASS route=pages/activity/detail/index
+reset tracking {"ok":true,"value":"cleared"}
+reLaunch id=ep-offline {"ok":true,"value":"relaunched"}
+open id=ep-offline actual=ep-offline ok=true
+tap offline {"ok":true,"value":"called"}
+SHOT_OK   ac3-offline-toast bytes=49178 size=284x616 attempt=1 note=点击已下线活动卡后的内容已下线提示
+AC3 offline-route PASS route=pages/podcast/episode/index
+RESULT failed=0

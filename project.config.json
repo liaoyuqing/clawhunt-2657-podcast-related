@@ -1,0 +1,88 @@
+{
+  "appid": "wxe31bc806057b0c24",
+  "projectname": "clawhunt-2657-podcast-related",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "srcMiniprogramRoot": "miniprogram/",
+  "libVersion": "3.6.6",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "packNpmManually": true,
+    "packNpmRelationList": [
+      {
+        "packageJsonPath": "./package.json",
+        "miniprogramNpmDistDir": "./miniprogram/"
+      }
+    ],
+    "useCompilerPlugins": [
+      "typescript"
+    ],
+    "ignoreUploadUnusedFiles": true,
+    "minifyWXSS": true,
+    "minifyWXML": true,
+    "compileHotReLoad": false,
+    "condition": false,
+    "compileWorklet": false,
+    "uglifyFileName": false,
+    "uploadWithSourceMap": true,
+    "localPlugins": false,
+    "disableUseStrict": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    }
+  },
+  "condition": {
+    "miniprogram": {
+      "list": [
+        {
+          "name": "01-mixed",
+          "pathName": "pages/podcast/episode/index",
+          "query": "id=ep-mixed",
+          "scene": null
+        },
+        {
+          "name": "02-activity",
+          "pathName": "pages/podcast/episode/index",
+          "query": "id=ep-activity",
+          "scene": null
+        },
+        {
+          "name": "03-course",
+          "pathName": "pages/podcast/episode/index",
+          "query": "id=ep-course",
+          "scene": null
+        },
+        {
+          "name": "04-opportunity",
+          "pathName": "pages/podcast/episode/index",
+          "query": "id=ep-opportunity",
+          "scene": null
+        },
+        {
+          "name": "05-empty",
+          "pathName": "pages/podcast/episode/index",
+          "query": "id=ep-empty",
+          "scene": null
+        },
+        {
+          "name": "06-offline",
+          "pathName": "pages/podcast/episode/index",
+          "query": "id=ep-offline",
+          "scene": null
+        }
+      ]
+    }
+  },
+  "simulatorPluginLibVersion": {},
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "editorSetting": {}
+}
